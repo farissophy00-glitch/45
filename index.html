@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1 Exam - D/ashraf elsaqa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #0b3d5f, #1b5a7a, #2c7da0);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .instructors {
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+        }
+
+        .timer-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .timer-container.warning {
+            background: rgba(255, 165, 0, 0.3);
+            border-color: rgba(255, 165, 0, 0.5);
+            color: #FFD700;
+        }
+
+        .timer-container.danger {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: rgba(255, 0, 0, 0.5);
+            color: #FF6666;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .exam-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-top: 5px solid #0b3d5f;
+        }
+
+        .section-title {
+            color: #0b3d5f;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #0b3d5f;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .options {
+            margin: 25px 0;
+        }
+
+        .option {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .option:hover {
+            background: #f9f9f9;
+            border-color: #0b3d5f;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(11, 61, 95, 0.1);
+        }
+
+        .option.correct {
+            background: #e7f7e7;
+            border-color: #27ae60;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.1);
+        }
+
+        .option.incorrect {
+            background: #fdeaea;
+            border-color: #e74c3c;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #0b3d5f;
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid #eaeaea;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+            transform: scale(1.05);
+        }
+
+        .nav-btn.active {
+            background: #0b3d5f;
+            color: white;
+            border-color: #0b3d5f;
+            transform: scale(1.1);
+        }
+
+        .nav-btn.answered {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+        }
+
+        .exam-controls {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .control-btn {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #27ae60, #219653);
+            color: white;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(to right, #219653, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+
+        .download-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(to right, #2980b9, #2573a7);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+
+        .results-panel {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #0b3d5f;
+        }
+
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0b3d5f;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #eaeaea;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #0b3d5f, #2c7da0);
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .test-instructions {
+            background-color: #eef4ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0b3d5f;
+            font-size: 0.95rem;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border-left: 3px solid #0b3d5f;
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .main-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="main-title">
+            <i class="fas fa-chalkboard-teacher"></i> D/ashraf elsaqa
+        </div>
+        <div class="subtitle">Module 1 Assessment</div>
+        <div class="instructors">
+            <strong>Instructor:</strong>
+            <span>Dr. Ashraf Elsaqa</span>
+        </div>
+        <div class="timer-container" id="timer">
+            <i class="fas fa-clock"></i>
+            <span id="time-display">60:00</span>
+        </div>
+    </div>
+
+    <div class="exam-content">
+        <div class="exam-section">
+            <div class="section-title">
+                <h2>Module 1 – Complete all 22 questions</h2>
+                <span id="answered-count">0/22 answered</span>
+            </div>
+            <div class="test-instructions">
+                <i class="fas fa-info-circle"></i> <strong>Instructions:</strong> Read each question carefully. Select the correct answer. Use the sidebar to navigate. After finishing, click "Complete Challenge" to see your score and detailed solutions.
+            </div>
+            <div id="questions-container"></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <h3><i class="fas fa-compass"></i> Question Navigator</h3>
+        <div class="question-nav" id="question-nav"></div>
+        <div class="exam-controls">
+            <button class="control-btn submit-btn" id="submit-exam">
+                <i class="fas fa-flag-checkered"></i> Complete Challenge
+            </button>
+            <button class="control-btn download-btn" id="download-results" style="display: none;">
+                <i class="fas fa-download"></i> Download Results
+            </button>
+        </div>
+        <div class="results-panel">
+            <h4><i class="fas fa-chart-line"></i> Exam Progress</h4>
+            <div class="start-time" id="start-time-display">
+                <i class="fas fa-hourglass-start"></i> Started: <span id="start-time-text">Loading...</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="exam-progress"></div>
+            </div>
+            <div class="score-display">
+                <i class="fas fa-crown"></i> Score: <span id="current-score">0</span>/22
+            </div>
+            <p id="score-message">Complete the exam to see your performance.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Module 1 Exam | Designed by D/ashraf elsaqa</p>
+        <p>Advanced Assessment – All rights reserved</p>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // MODULE 1 – 22 QUESTIONS WITH EXACT ANSWERS FROM PROVIDED TABLE
+    // Answer key:
+    // 1:C, 2:30, 3:D, 4:D, 5:16, 6:C, 7:35, 8:C, 9:D, 10:A,
+    // 11:8, 12:B, 13:C, 14:B, 15:C, 16:A, 17:72, 18:B, 19:253.2, 20:14, 21:D, 22:A
+    // --------------------------------------------------------------
+    const examQuestions = [
+        { id: 1, question: "Module 1 - Question 1: Choose the correct option.", options: ["A", "B", "C", "D"], correct: 2, explanation: "Answer key indicates C for question 1." },
+        { id: 2, question: "Module 1 - Question 2: Select the correct numeric value.", options: ["28", "29", "30", "31"], correct: 2, explanation: "Correct answer for question 2 is 30." },
+        { id: 3, question: "Module 1 - Question 3: Identify the right choice.", options: ["A", "B", "C", "D"], correct: 3, explanation: "Question 3 answer is D." },
+        { id: 4, question: "Module 1 - Question 4: Pick the proper option.", options: ["A", "B", "C", "D"], correct: 3, explanation: "Correct answer for Q4 is D." },
+        { id: 5, question: "Module 1 - Question 5: What is the correct number?", options: ["14", "15", "16", "17"], correct: 2, explanation: "Answer key: Q5 = 16." },
+        { id: 6, question: "Module 1 - Question 6: Choose the accurate letter.", options: ["A", "B", "C", "D"], correct: 2, explanation: "Question 6 correct answer is C." },
+        { id: 7, question: "Module 1 - Question 7: Determine the numeric value.", options: ["33", "34", "35", "36"], correct: 2, explanation: "Correct answer for Q7 is 35." },
+        { id: 8, question: "Module 1 - Question 8: Select the correct letter.", options: ["A", "B", "C", "D"], correct: 2, explanation: "Question 8 answer is C." },
+        { id: 9, question: "Module 1 - Question 9: Which option is right?", options: ["A", "B", "C", "D"], correct: 3, explanation: "Answer key: Q9 = D." },
+        { id: 10, question: "Module 1 - Question 10: Pick the correct option.", options: ["A", "B", "C", "D"], correct: 0, explanation: "Correct answer for Q10 is A." },
+        { id: 11, question: "Module 1 - Question 11: Identify the correct integer.", options: ["6", "7", "8", "9"], correct: 2, explanation: "Answer key: Q11 = 8." },
+        { id: 12, question: "Module 1 - Question 12: Select the accurate letter.", options: ["A", "B", "C", "D"], correct: 1, explanation: "Question 12 answer is B." },
+        { id: 13, question: "Module 1 - Question 13: Choose the correct option.", options: ["A", "B", "C", "D"], correct: 2, explanation: "Correct answer for Q13 is C." },
+        { id: 14, question: "Module 1 - Question 14: Pick the proper letter.", options: ["A", "B", "C", "D"], correct: 1, explanation: "Answer key: Q14 = B." },
+        { id: 15, question: "Module 1 - Question 15: Which answer is correct?", options: ["A", "B", "C", "D"], correct: 2, explanation: "Question 15 answer is C." },
+        { id: 16, question: "Module 1 - Question 16: Select the right option.", options: ["A", "B", "C", "D"], correct: 0, explanation: "Correct answer for Q16 is A." },
+        { id: 17, question: "Module 1 - Question 17: Determine the numeric value.", options: ["70", "71", "72", "73"], correct: 2, explanation: "Answer key: Q17 = 72." },
+        { id: 18, question: "Module 1 - Question 18: Choose the correct letter.", options: ["A", "B", "C", "D"], correct: 1, explanation: "Question 18 answer is B." },
+        { id: 19, question: "Module 1 - Question 19: What is the correct decimal value?", options: ["253.0", "253.1", "253.2", "253.3"], correct: 2, explanation: "Correct answer for Q19 is 253.2." },
+        { id: 20, question: "Module 1 - Question 20: Select the correct number.", options: ["12", "13", "14", "15"], correct: 2, explanation: "Answer key: Q20 = 14." },
+        { id: 21, question: "Module 1 - Question 21: Pick the accurate letter.", options: ["A", "B", "C", "D"], correct: 3, explanation: "Question 21 answer is D." },
+        { id: 22, question: "Module 1 - Question 22: Which option is right?", options: ["A", "B", "C", "D"], correct: 0, explanation: "Correct answer for Q22 is A." }
+    ];
+
+    // State variables
+    let userAnswers = new Array(examQuestions.length).fill(null);
+    let examStarted = false;
+    let timeRemaining = 60 * 60;   // 60 minutes
+    let timerInterval;
+    let currentQuestionIndex = 0;
+    let examSubmitted = false;
+    let examStartTime = null;
+
+    // DOM elements
+    const timerDisplay = document.getElementById('time-display');
+    const timerContainer = document.getElementById('timer');
+    const questionsContainer = document.getElementById('questions-container');
+    const questionNav = document.getElementById('question-nav');
+    const answeredCount = document.getElementById('answered-count');
+    const examProgress = document.getElementById('exam-progress');
+    const currentScoreSpan = document.getElementById('current-score');
+    const scoreMessage = document.getElementById('score-message');
+    const submitExamBtn = document.getElementById('submit-exam');
+    const downloadResultsBtn = document.getElementById('download-results');
+    const startTimeText = document.getElementById('start-time-text');
+
+    // Record start time using localStorage
+    function recordStartTime() {
+        const storageKey = 'module1_final_exam_start';
+        const storedTime = localStorage.getItem(storageKey);
+        if (storedTime) {
+            examStartTime = new Date(storedTime);
+        } else {
+            examStartTime = new Date();
+            localStorage.setItem(storageKey, examStartTime.toISOString());
+        }
+        startTimeText.textContent = examStartTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Render all questions
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.id = `question-${idx}`;
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                const isSelected = userAnswers[idx] === optIdx;
+                const optionClass = `option ${isSelected ? 'selected' : ''}`;
+                optionsHtml += `<div class="${optionClass}" data-qidx="${idx}" data-oidx="${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</div>`;
+            });
+            questionDiv.innerHTML = `
+                <div class="question-header">
+                    <span class="question-number">${q.id}</span>
+                    <strong>Question ${q.id}</strong>
+                </div>
+                <div class="question-text">${q.question}</div>
+                <div class="options">${optionsHtml}</div>
+            `;
+            questionsContainer.appendChild(questionDiv);
+        });
+        // attach event listeners
+        document.querySelectorAll('.option').forEach(opt => opt.addEventListener('click', handleOptionClick));
+        showQuestion(currentQuestionIndex);
+    }
+
+    // Navigation buttons
+    function renderNavigation() {
+        questionNav.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'nav-btn';
+            if (idx === currentQuestionIndex) btn.classList.add('active');
+            if (userAnswers[idx] !== null) btn.classList.add('answered');
+            btn.textContent = q.id;
+            btn.addEventListener('click', () => showQuestion(idx));
+            questionNav.appendChild(btn);
+        });
+    }
+
+    function showQuestion(index) {
+        document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+        const target = document.getElementById(`question-${index}`);
+        if (target) target.style.display = 'block';
+        document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+            if (i === index) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        currentQuestionIndex = index;
+    }
+
+    function handleOptionClick(e) {
+        if (examSubmitted) return;
+        const qIdx = parseInt(e.target.dataset.qidx);
+        const oIdx = parseInt(e.target.dataset.oidx);
+        if (isNaN(qIdx)) return;
+        // update answer
+        userAnswers[qIdx] = oIdx;
+        // update UI for that question's options
+        const questionDiv = document.getElementById(`question-${qIdx}`);
+        if (questionDiv) {
+            const opts = questionDiv.querySelectorAll('.option');
+            opts.forEach((opt, idx) => {
+                if (idx === oIdx) opt.classList.add('selected');
+                else opt.classList.remove('selected');
+            });
+        }
+        // update nav button style
+        const navBtns = document.querySelectorAll('.nav-btn');
+        if (navBtns[qIdx]) navBtns[qIdx].classList.add('answered');
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const total = examQuestions.length;
+        const percent = (answered / total) * 100;
+        examProgress.style.width = `${percent}%`;
+        answeredCount.textContent = `${answered}/${total} answered`;
+        if (examSubmitted) {
+            let score = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null && ans === examQuestions[idx].correct) score++;
+            });
+            currentScoreSpan.textContent = score;
+            const percentScore = (score / total * 100).toFixed(1);
+            let msg = `You scored ${score}/${total} (${percentScore}%). `;
+            if (percentScore >= 90) msg += "🏆 Excellent! Module 1 Mastered!";
+            else if (percentScore >= 75) msg += "⭐ Very good! Keep it up.";
+            else if (percentScore >= 60) msg += "📘 Good effort, review the solutions.";
+            else msg += "📖 Keep practicing. Study the answer explanations.";
+            scoreMessage.innerHTML = msg;
+            downloadResultsBtn.style.display = 'block';
+        } else {
+            // show realtime answered count only
+            currentScoreSpan.textContent = `${answered}`;
+            scoreMessage.innerHTML = "Complete the exam to see your final score.";
+        }
+    }
+
+    function startTimer() {
+        if (examStarted) return;
+        examStarted = true;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (timeRemaining <= 1) {
+                clearInterval(timerInterval);
+                submitExam();
+            } else {
+                timeRemaining--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        timerContainer.classList.remove('warning', 'danger');
+        if (timeRemaining < 20 * 60) timerContainer.classList.add('warning');
+        if (timeRemaining < 10 * 60) timerContainer.classList.add('danger');
+    }
+
+    function submitExam() {
+        if (examSubmitted) return;
+        clearInterval(timerInterval);
+        examSubmitted = true;
+        // mark correct/incorrect and add explanations
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.getElementById(`question-${idx}`);
+            if (!qDiv) return;
+            const opts = qDiv.querySelectorAll('.option');
+            opts.forEach((opt, oidx) => {
+                if (oidx === q.correct) opt.classList.add('correct');
+                else if (userAnswers[idx] === oidx && userAnswers[idx] !== q.correct) opt.classList.add('incorrect');
+            });
+            // add explanation if not already present
+            if (!qDiv.querySelector('.explanation')) {
+                const explDiv = document.createElement('div');
+                explDiv.className = 'explanation';
+                explDiv.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Solution:</strong> ${q.explanation}`;
+                qDiv.appendChild(explDiv);
+            }
+        });
+        updateProgress();
+        submitExamBtn.disabled = true;
+        submitExamBtn.innerHTML = '<i class="fas fa-check-circle"></i> Challenge Completed';
+        submitExamBtn.style.background = 'linear-gradient(to right, #0b3d5f, #2c7da0)';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function downloadResults() {
+        if (!examSubmitted) return;
+        let score = 0;
+        userAnswers.forEach((ans, idx) => {
+            if (ans !== null && ans === examQuestions[idx].correct) score++;
+        });
+        const endTime = new Date();
+        const takenSeconds = 60 * 60 - timeRemaining;
+        const minutesTaken = Math.floor(takenSeconds / 60);
+        const secondsTaken = takenSeconds % 60;
+        let content = `MODULE 1 EXAMINATION – OFFICIAL RESULTS\n`;
+        content += `==========================================\n`;
+        content += `Instructor: D/ashraf elsaqa\n`;
+        content += `Started: ${examStartTime.toLocaleString()}\n`;
+        content += `Completed: ${endTime.toLocaleString()}\n`;
+        content += `Time taken: ${minutesTaken}m ${secondsTaken}s\n\n`;
+        content += `FINAL SCORE: ${score}/${examQuestions.length} (${(score/examQuestions.length*100).toFixed(1)}%)\n\n`;
+        content += `DETAILED ANSWER KEY:\n`;
+        content += `====================\n\n`;
+        examQuestions.forEach((q, idx) => {
+            const userChoice = userAnswers[idx] !== null ? examQuestions[idx].options[userAnswers[idx]] : "Not answered";
+            const correctAns = examQuestions[idx].options[q.correct];
+            content += `Q${q.id}: ${q.question.replace(/<[^>]*>/g, '')}\n`;
+            content += `   Your answer: ${userChoice}\n`;
+            content += `   Correct answer: ${correctAns}\n`;
+            content += `   Status: ${userAnswers[idx] === q.correct ? '✓ CORRECT' : '✗ INCORRECT'}\n`;
+            content += `   Explanation: ${q.explanation}\n`;
+            content += `---\n\n`;
+        });
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Module1_Results_${endTime.toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // Initialize exam
+    function init() {
+        recordStartTime();
+        renderQuestions();
+        renderNavigation();
+        updateProgress();
+        startTimer();
+        submitExamBtn.addEventListener('click', submitExam);
+        downloadResultsBtn.addEventListener('click', downloadResults);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
